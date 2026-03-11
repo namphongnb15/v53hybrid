@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>SXMB v5.3 FUSION SHARP v3 — CHỐT SẮC ỔN HƠN</title>
+<title>SXMB v5.3 SELECTOR CORE v2 — Kết Quả</title>
 <style>
   body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:16px;background:#fafafa;color:#111}
   h1{font-size:19px;margin:0 0 6px}
@@ -25,13 +25,11 @@
   .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#f2f2f2;font-size:12px;margin-right:4px;margin-bottom:4px}
   .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
   .big{font-size:34px;font-weight:950;letter-spacing:0.5px}
-  .score{font-weight:900}
   .hit{color:#0a7a0a;font-weight:950}
   .miss{color:#c00000;font-weight:950}
   .strong{color:#0a7a0a;font-weight:950}
   .medium{color:#1a5fb4;font-weight:950}
   .light{color:#8a2be2;font-weight:950}
-  .warn{color:#c48a00;font-weight:950}
   table{width:100%;border-collapse:collapse;margin-top:10px}
   th,td{border-bottom:1px solid #eee;padding:8px 6px;font-size:13px;text-align:left;vertical-align:top}
   th{background:#fafafa;position:sticky;top:0}
@@ -40,26 +38,20 @@
 </style>
 </head>
 <body>
-<h1>SXMB v5.3 FUSION SHARP v3 — CHỐT SẮC ỔN HƠN</h1>
+<h1>SXMB v5.3 SELECTOR CORE v2 — Kết Quả</h1>
 <div class="small">
-  <span class="pill">Bản sửa sau test so với v5.3 khác</span>
+  <span class="pill">Vá thẳng vào lõi chọn số</span>
   <span class="pill">Luôn có 1 CHỐT + 1 KÈM</span>
-  <span class="pill">Ưu tiên sắc nhưng giảm lệch vô ích</span>
-  <div style="margin-top:6px">Lõi: dùng <b>safe-base</b> từ v5.3 khác + <b>engine sắc</b> từ fusion, chỉ bẻ hướng khi ứng viên sắc vượt chuẩn thật.</div>
+  <span class="pill">Ưu tiên kết quả hơn nhãn</span>
+  <div style="margin-top:6px">Bản này bỏ selector cũ, thay bằng <b>lõi chấm điểm tuyến tính thực dụng</b>: ưu tiên <b>đầu đang lên + số mới sau nhịp nghỉ + cụm hỗ trợ</b>, phạt mạnh <b>đuôi nóng 2 ngày, lộ 3 ngày, support cũ quá dày</b>. Mục tiêu là kéo <b>CHỐT</b> ra số ăn thực tế tốt hơn.</div>
 </div>
 
 <div class="note" style="margin-top:12px">
-  <b>Cách đọc nhanh:</b> Bản v2 sửa đúng chỗ thua: <b>giảm lệch vô ích</b>, <b>không phong MẠNH khi dính đuôi xả/nóng</b>, và chỉ cho phép con sắc bẻ khỏi hướng safe-base khi có chênh sạch + ít bẫy + đủ hỗ trợ. Mỗi ngày vẫn luôn ra <b>1 CHỐT + 1 KÈM</b>.
+  <b>Cách đọc nhanh:</b> CHỐT là số điểm cao nhất. KÈM là số kế tiếp. <b>MẠNH</b> chỉ khi điểm top1 vượt rõ top2 và không dính bẫy to. <b>VỪA</b> là có lợi thế nhưng chưa sạch tuyệt đối. <b>NHẸ</b> là vẫn có số, nhưng rén.
 </div>
 
 <div class="card">
-  <div class="row">
-    <b>Ngày N</b>
-    <div class="row">
-      <button class="ghost" onclick="fillSample('txtN')">Mẫu</button>
-      <button class="ghost" onclick="clearBox('txtN')">Xoá</button>
-    </div>
-  </div>
+  <div class="row"><b>Ngày N</b><div class="row"><button class="ghost" onclick="fillSample('txtN')">Mẫu</button><button class="ghost" onclick="clearBox('txtN')">Xoá</button></div></div>
   <textarea id="txtN" placeholder="DB: 82438
 G1: 32172
 G2: 39869 21073
@@ -69,35 +61,18 @@ G5: 1130 7400 4663 1636 7725 6936
 G6: 768 195 519
 G7: 70 95 10 43"></textarea>
 </div>
-
 <div class="card">
-  <div class="row">
-    <b>Ngày N-1</b>
-    <div class="row">
-      <button class="ghost" onclick="fillSample('txtN1')">Mẫu</button>
-      <button class="ghost" onclick="clearBox('txtN1')">Xoá</button>
-    </div>
-  </div>
+  <div class="row"><b>Ngày N-1</b><div class="row"><button class="ghost" onclick="fillSample('txtN1')">Mẫu</button><button class="ghost" onclick="clearBox('txtN1')">Xoá</button></div></div>
   <textarea id="txtN1"></textarea>
 </div>
-
 <div class="card">
-  <div class="row">
-    <b>Ngày N-2</b>
-    <div class="row">
-      <button class="ghost" onclick="fillSample('txtN2')">Mẫu</button>
-      <button class="ghost" onclick="clearBox('txtN2')">Xoá</button>
-    </div>
-  </div>
+  <div class="row"><b>Ngày N-2</b><div class="row"><button class="ghost" onclick="fillSample('txtN2')">Mẫu</button><button class="ghost" onclick="clearBox('txtN2')">Xoá</button></div></div>
   <textarea id="txtN2"></textarea>
 </div>
 
 <div class="card">
   <div class="row" style="align-items:flex-end">
-    <div style="flex:1">
-      <b>Ngày soi (N+1)</b>
-      <input id="dateTarget" placeholder="vd 11/3" class="mono">
-    </div>
+    <div style="flex:1"><b>Ngày soi (N+1)</b><input id="dateTarget" placeholder="vd 11/3" class="mono"></div>
     <button class="primary" id="btnPick">CHỐT SỐ</button>
   </div>
   <div class="sep"></div>
@@ -111,551 +86,211 @@ G7: 70 95 10 43"></textarea>
 
 <div class="card">
   <div class="grid3">
-    <div>
-      <b>Thống kê CHỐT</b>
-      <div class="small" style="margin-top:6px;line-height:1.55">
-        Tổng: <b id="kTotal">0</b><br>
-        % trúng CHỐT: <b id="kRateChot">0%</b><br>
-        Chuỗi sịt dài nhất: <b id="kMiss">0</b>
-      </div>
-    </div>
-    <div>
-      <b>Tham khảo KÈM</b>
-      <div class="small" style="margin-top:6px;line-height:1.55">
-        % trúng KÈM: <b id="kRateKem">0%</b><br>
-        % trúng ≥1/2: <b id="kRateAny">0%</b>
-      </div>
-    </div>
-    <div>
-      <b>Độ vào</b>
-      <div class="small" style="margin-top:6px;line-height:1.55">
-        Mạnh: nền sạch + điểm cao + ít bẫy<br>
-        Vừa: có tín hiệu nhưng chưa thật sạch<br>
-        Nhẹ: vẫn có số nhưng phải rén
-      </div>
-    </div>
+    <div><b>Thống kê CHỐT</b><div class="small" style="margin-top:6px;line-height:1.55">Tổng: <b id="kTotal">0</b><br>% trúng CHỐT: <b id="kRateChot">0%</b><br>Chuỗi sịt dài nhất: <b id="kMiss">0</b></div></div>
+    <div><b>Tham khảo KÈM</b><div class="small" style="margin-top:6px;line-height:1.55">% trúng KÈM: <b id="kRateKem">0%</b><br>% trúng ≥1/2: <b id="kRateAny">0%</b></div></div>
+    <div><b>Triết lý</b><div class="small" style="margin-top:6px;line-height:1.55">Ưu tiên <b>kết quả</b><br>Giảm nhầm MẠNH<br>Bẻ hướng chỉ khi điểm thật sự vượt</div></div>
   </div>
 </div>
 
 <div class="card">
-  <div class="row">
-    <b>Lịch sử</b>
-    <span class="pill">localStorage</span>
-    <button class="danger" id="btnClearAll">Xoá toàn bộ lịch sử</button>
-  </div>
+  <div class="row"><b>Lịch sử</b><span class="pill">localStorage</span><button class="danger" id="btnClearAll">Xoá toàn bộ lịch sử</button></div>
   <div style="max-height:420px;overflow:auto;margin-top:10px">
     <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Ngày</th>
-          <th>CHỐT</th>
-          <th>KÈM</th>
-          <th>Độ vào</th>
-          <th>Bẫy</th>
-          <th>KQ chốt</th>
-          <th>KQ kèm</th>
-          <th></th>
-        </tr>
-      </thead>
+      <thead><tr><th>#</th><th>Ngày</th><th>CHỐT</th><th>KÈM</th><th>Độ vào</th><th>Mode</th><th>Note</th><th>KQ chốt</th><th>KQ kèm</th><th></th></tr></thead>
       <tbody id="hist"></tbody>
     </table>
   </div>
 </div>
 
 <script>
-const KEY = 'sxmb_v53_fusion_sharp_v3_stable_plus';
-let lastPick = null;
+const KEY='sxmb_v53_selector_core_v2_result';
+let lastPick=null;
 
-function clearBox(id){ document.getElementById(id).value = ''; }
-function pad2(n){ return String(n).padStart(2,'0'); }
-function fillSample(id){
-  document.getElementById(id).value =
-`DB: 82438
-G1: 32172
-G2: 39869 21073
-G3: 48067 07113 74630 05458 91202 00608
-G4: 1508 4847 5535 3417
-G5: 1130 7400 4663 1636 7725 6936
-G6: 768 195 519
-G7: 70 95 10 43`;
-}
+const W = {
+  present0: 1.5968380837,
+  present1: -1.2479629474,
+  present2: -0.3830798982,
+  repeat01: 0.4329301869,
+  repeat012: -2.0550484773,
+  head0: 1.9213176657,
+  head1: 0.5021744386,
+  tail0: -1.1875955468,
+  tail1: -2.9241861447,
+  head_delta01: 0.2088096495,
+  head_delta12: -1.5771873162,
+  tail_delta01: 0.8651412085,
+  tail_delta12: 0.3417142159,
+  sup0: 0.6715950155,
+  sup1: -2.5485898801,
+  sup01: -0.5941166933,
+  new_after_gap: 2.4919306352,
+  fresh_single: -0.3999569790,
+  cold_tail: 2.0232892088,
+  hot_tail: -1.7697060040,
+  dump_tail: 0.9636502158,
+  hot_head: -0.9377859359,
+  head_drop: 1.4106049314,
+  head_rise: 1.6443991668,
+  tail_rise: -2.1846376555,
+  tail_drop: 0.2918269870,
+  sum_presence: 2.1610921300,
+  cross_support: 2.5270358630
+};
+
+function clearBox(id){document.getElementById(id).value='';}
+function fillSample(id){document.getElementById(id).value=`DB: 82438\nG1: 32172\nG2: 39869 21073\nG3: 48067 07113 74630 05458 91202 00608\nG4: 1508 4847 5535 3417\nG5: 1130 7400 4663 1636 7725 6936\nG6: 768 195 519\nG7: 70 95 10 43`;}
+function pad2(n){return String(n).padStart(2,'0');}
+function unique(a){return [...new Set(a)];}
+function head(n){return Math.floor(n/10);} function tail(n){return n%10;}
+function freqMap(nums){const m=new Map(); for(const n of nums)m.set(n,(m.get(n)||0)+1); return m;}
+function headCounts(nums){const c=Array(10).fill(0); for(const n of nums)c[head(n)]++; return c;}
+function tailCounts(nums){const c=Array(10).fill(0); for(const n of nums)c[tail(n)]++; return c;}
+function countInDays(num,days){return days.reduce((s,d)=>s+(d.includes(num)?1:0),0);}
+function supportCount(num, day){ const h=head(num), t=tail(num); let c=0; for(const x of day){ if(x===num) continue; if(head(x)===h || tail(x)===t) c++; } return c; }
 
 function parseNums(text){
-  const raw = String(text||'').replace(/\u00A0/g,' ');
-  const lines = raw.split(/\r?\n/);
-  const out = [];
+  const raw=String(text||'').replace(/\u00A0/g,' '), lines=raw.split(/\r?\n/), out=[];
   function pushChunks(digits, chunkLen){
-    if(!digits) return;
-    const runs = digits.match(/\d+/g) || [];
-    if(runs.length >= 2){
-      for(const r of runs){
-        if(r.length >= 2){
-          const num = parseInt(r.slice(-2),10);
-          if(!Number.isNaN(num) && num>=0 && num<=99) out.push(num);
-        }
-      }
-      return;
-    }
-    const s = runs.join('');
-    if(!s) return;
-    if(chunkLen && s.length >= chunkLen){
-      const nChunks = Math.floor(s.length/chunkLen);
-      for(let i=0;i<nChunks;i++){
-        const chunk = s.slice(i*chunkLen, i*chunkLen + chunkLen);
-        const num = parseInt(chunk.slice(-2),10);
-        if(!Number.isNaN(num) && num>=0 && num<=99) out.push(num);
-      }
-      return;
-    }
-    if(s.length >= 2){
-      const num = parseInt(s.slice(-2),10);
-      if(!Number.isNaN(num) && num>=0 && num<=99) out.push(num);
-    }
+    if(!digits) return; const runs=digits.match(/\d+/g)||[];
+    if(runs.length>=2){ for(const r of runs){ if(r.length>=2){ const num=parseInt(r.slice(-2),10); if(!Number.isNaN(num)&&num>=0&&num<=99) out.push(num);} } return; }
+    const s=runs.join(''); if(!s) return;
+    if(chunkLen&&s.length>=chunkLen){ const nChunks=Math.floor(s.length/chunkLen); for(let i=0;i<nChunks;i++){ const chunk=s.slice(i*chunkLen,i*chunkLen+chunkLen); const num=parseInt(chunk.slice(-2),10); if(!Number.isNaN(num)&&num>=0&&num<=99) out.push(num);} return; }
+    if(s.length>=2){ const num=parseInt(s.slice(-2),10); if(!Number.isNaN(num)&&num>=0&&num<=99) out.push(num); }
   }
-  function labelChunkLen(lbl){
-    const L = lbl.toUpperCase().replace(/\s+/g,'');
-    if(L==='DB' || L==='ĐB') return 5;
-    if(L==='G1' || L==='G.1') return 5;
-    if(L==='G2' || L==='G.2') return 5;
-    if(L==='G3' || L==='G.3') return 5;
-    if(L==='G4' || L==='G.4') return 4;
-    if(L==='G5' || L==='G.5') return 4;
-    if(L==='G6' || L==='G.6') return 3;
-    if(L==='G7' || L==='G.7') return 2;
-    return null;
-  }
-  for(const line of lines){
-    const L = line.trim();
-    if(!L) continue;
-    const m = L.match(/^(ĐB|DB|G\.?\s*1|G\.?\s*2|G\.?\s*3|G\.?\s*4|G\.?\s*5|G\.?\s*6|G\.?\s*7)\s*[^\d]*\s*/i);
-    if(m){
-      const label = m[1];
-      const rest = L.slice(m[0].length);
-      pushChunks(rest, labelChunkLen(label));
-      continue;
-    }
-    const runs = L.match(/\d+/g) || [];
-    for(const r of runs){
-      if(r.length >= 2){
-        const num = parseInt(r.slice(-2),10);
-        if(!Number.isNaN(num) && num>=0 && num<=99) out.push(num);
-      }
-    }
-  }
+  function labelChunkLen(lbl){ const L=lbl.toUpperCase().replace(/\s+/g,''); if(L==='DB'||L==='ĐB') return 5; if(L==='G1'||L==='G.1') return 5; if(L==='G2'||L==='G.2') return 5; if(L==='G3'||L==='G.3') return 5; if(L==='G4'||L==='G.4') return 4; if(L==='G5'||L==='G.5') return 4; if(L==='G6'||L==='G.6') return 3; if(L==='G7'||L==='G.7') return 2; return null; }
+  for(const line of lines){ const L=line.trim(); if(!L) continue; const m=L.match(/^(ĐB|DB|G\.?\s*1|G\.?\s*2|G\.?\s*3|G\.?\s*4|G\.?\s*5|G\.?\s*6|G\.?\s*7)\s*[^\d]*\s*/i); if(m){ const rest=L.slice(m[0].length); pushChunks(rest,labelChunkLen(m[1])); continue; } const runs=L.match(/\d+/g)||[]; for(const r of runs){ if(r.length>=2){ const num=parseInt(r.slice(-2),10); if(!Number.isNaN(num)&&num>=0&&num<=99) out.push(num); } } }
   return out;
 }
 
-function head(n){ return Math.floor(n/10); }
-function tail(n){ return n%10; }
-function freqMap(nums){ const m=new Map(); for(const n of nums) m.set(n,(m.get(n)||0)+1); return m; }
-function headCounts(nums){ const c=Array(10).fill(0); for(const n of nums) c[head(n)]++; return c; }
-function tailCounts(nums){ const c=Array(10).fill(0); for(const n of nums) c[tail(n)]++; return c; }
-function unique(arr){ return [...new Set(arr)]; }
-function topIndices(counts){ const arr=counts.map((v,i)=>({i,v})); arr.sort((a,b)=>(b.v-a.v)||(a.i-b.i)); return arr; }
-function countTailInDay(nums, t){ return nums.filter(x=>tail(x)===t).length; }
-function countHeadInDay(nums, h){ return nums.filter(x=>head(x)===h).length; }
-function countInDays(num, days){ return days.reduce((s,day)=>s+(day.includes(num)?1:0),0); }
-function hasPairSupport(num, day){
+function featuresFor(num, numsN2, numsN1, numsN){
   const h=head(num), t=tail(num);
-  let c=0;
-  for(const x of day){
-    if(x===num) continue;
-    if(head(x)===h || tail(x)===t) c++;
-  }
-  return c;
+  const hc2=headCounts(numsN2), hc1=headCounts(numsN1), hc0=headCounts(numsN);
+  const tc2=tailCounts(numsN2), tc1=tailCounts(numsN1), tc0=tailCounts(numsN);
+  const fm2=freqMap(numsN2), fm1=freqMap(numsN1), fm0=freqMap(numsN);
+  const f2=fm2.get(num)||0, f1=fm1.get(num)||0, f0=fm0.get(num)||0;
+  const sup0=supportCount(num, numsN), sup1=supportCount(num, numsN1);
+  return {
+    present0: +(f0>0), present1:+(f1>0), present2:+(f2>0),
+    repeat01:+(f0>0 && f1>0), repeat012:+((+(f0>0)+ +(f1>0)+ +(f2>0))>=3),
+    head0:hc0[h], head1:hc1[h], tail0:tc0[t], tail1:tc1[t],
+    head_delta01:hc0[h]-hc1[h], head_delta12:hc1[h]-hc2[h],
+    tail_delta01:tc0[t]-tc1[t], tail_delta12:tc1[t]-tc2[t],
+    sup0, sup1, sup01:sup0+sup1,
+    new_after_gap:+(f0===0 && f1>0),
+    fresh_single:+(f0===1 && f1===0),
+    cold_tail:+(tc0[t]===0 && tc1[t]===0),
+    hot_tail:+(tc0[t]>=4),
+    dump_tail:+(tc0[t]>=5),
+    hot_head:+(hc0[h]>=5),
+    head_drop:+((hc0[h]-hc1[h])<=-2),
+    head_rise:+((hc0[h]-hc1[h])>=2),
+    tail_rise:+((tc0[t]-tc1[t])>=2),
+    tail_drop:+((tc0[t]-tc1[t])<=-2),
+    sum_presence:(+(f0>0)+ +(f1>0)+ +(f2>0)),
+    cross_support:+((sup0+sup1)>=3),
+    raw:{f0,f1,f2,h,t,tc0:tc0[t],tc1:tc1[t],hc0:hc0[h],hc1:hc1[h],sup0,sup1}
+  };
 }
 
-function weightedTailStrength(numsN2, numsN1, numsN){
-  const c = Array(10).fill(0);
-  for(const n of numsN2) c[tail(n)] += 0.82;
-  for(const n of numsN1) c[tail(n)] += 1.00;
-  for(const n of numsN)  c[tail(n)] += 1.18;
-  return c;
+function trapList(ft){
+  const traps=[];
+  if(ft.raw.tc0>=5) traps.push('đuôi xả');
+  else if(ft.raw.tc0>=4) traps.push('đuôi nóng');
+  if(ft.repeat012) traps.push('lộ 3 ngày');
+  if(ft.repeat01) traps.push('ra liền D-1/D0');
+  if(ft.head_drop) traps.push('đầu hụt');
+  if(ft.hot_head && !ft.present0) traps.push('đầu đông giả');
+  if(ft.new_after_gap) traps.push('bật sau nghỉ');
+  if(ft.cross_support) traps.push('có cụm đỡ');
+  if(ft.cold_tail) traps.push('đuôi lạnh');
+  return traps.slice(0,4);
 }
 
-function chooseBaseTailAnchors(numsN2, numsN1, numsN){
-  const all=[...numsN2,...numsN1,...numsN];
-  const t3=tailCounts(all);
-  const sorted=topIndices(t3);
-  const tail1 = sorted[0]?.i ?? 0;
-  const tail2 = sorted[1]?.i ?? tail1;
-  return {tail1, tail2, raw:t3};
+function scoreNum(ft){
+  let s=0;
+  for(const k in W) s += (ft[k]||0) * W[k];
+  return +s.toFixed(2);
 }
 
-function scoreBaseCandidates(numsN2, numsN1, numsN, tailAnchor){
-  const mapN=freqMap(numsN), mapN1=freqMap(numsN1);
-  const hcN=headCounts(numsN), hcN1=headCounts(numsN1);
-  const tcN=tailCounts(numsN), tcN1=tailCounts(numsN1);
-  const out=[];
-  for(let h=0;h<=9;h++){
-    const n=h*10+tailAnchor;
-    const f0=mapN.get(n)||0;
-    const f1=mapN1.get(n)||0;
-    let score=0;
-    const traps=[];
-    if(f0===0 && f1>0) score+=1.0;
-    if(f0===1) score+=3.0;
-    if(f0>=2){ score-=4.0; traps.push('ra dày D0'); }
-    if(f1>0 && f0>0){ score-=2.0; traps.push('ra liền D-1/D0'); }
-    const diffHead = hcN[h] - hcN1[h];
-    if(diffHead>=1) score+=2.0;
-    if(diffHead<=-2){ score-=1.2; traps.push('đầu hụt'); }
-    if(tcN[tailAnchor]>=4 && tcN1[tailAnchor]>=3){ score-=1.0; traps.push('đuôi nóng'); }
-    out.push({n, score:+score.toFixed(2), f0, f1, traps:unique(traps), tailAnchor});
-  }
-  out.sort((a,b)=>(b.score-a.score)||(a.f0-b.f0)||(a.n-b.n));
-  return out;
-}
-
-function buildBase(numsN2, numsN1, numsN){
-  const tails = chooseBaseTailAnchors(numsN2, numsN1, numsN);
-  const s1 = scoreBaseCandidates(numsN2, numsN1, numsN, tails.tail1);
-  const s2 = scoreBaseCandidates(numsN2, numsN1, numsN, tails.tail2);
-  const chot = s1[0] || null;
-  const kem = s2[0] || s1[1] || chot;
-  const margin = s1.length>=2 ? +(s1[0].score - s1[1].score).toFixed(2) : 0;
-  const tier = margin>=3 ? 'REAL+' : (margin>=2 ? 'REAL' : 'RICKY');
-  return {tails, s1, s2, chot, kem, margin, tier};
-}
-
-function pickTailAnchors(numsN2, numsN1, numsN){
-  const base = chooseBaseTailAnchors(numsN2, numsN1, numsN);
-  const tW = weightedTailStrength(numsN2, numsN1, numsN);
-  const t3 = tailCounts([...numsN2,...numsN1,...numsN]);
-  const tN = tailCounts(numsN);
-  const sorted = topIndices(tW).map(x=>({tail:x.i, score:x.v, c3:t3[x.i], cN:tN[x.i]}));
-
-  const clean = sorted.map(x=>{
-    let penalty = 0;
-    const trap = [];
-    if(x.c3 >= 9 && x.cN >= 4){ penalty += 3.0; trap.push('đuôi xả'); }
-    else if(x.c3 >= 8 && x.cN >= 3){ penalty += 1.6; trap.push('đuôi dày'); }
-    if(x.tail===base.tail1 || x.tail===base.tail2) penalty += 0.0;
-    const finalScore = x.score - penalty;
-    return {...x, finalScore, trap};
-  }).sort((a,b)=>(b.finalScore-a.finalScore)||(a.tail-b.tail));
-
-  const primary = clean[0]?.tail ?? base.tail1;
-  const secondary = clean[1]?.tail ?? base.tail2;
-  const tertiary = clean[2]?.tail ?? secondary;
-  return {primary, secondary, tertiary, meta: clean, base};
-}
-
-function buildCandidates(numsN2, numsN1, numsN){
-  const tails = pickTailAnchors(numsN2, numsN1, numsN);
-  const base = buildBase(numsN2, numsN1, numsN);
-  const hcN2 = headCounts(numsN2), hcN1 = headCounts(numsN1), hcN = headCounts(numsN);
-  const tcN2 = tailCounts(numsN2), tcN1 = tailCounts(numsN1), tcN = tailCounts(numsN);
-  const mapN2 = freqMap(numsN2), mapN1 = freqMap(numsN1), mapN = freqMap(numsN);
-  const cand = [];
-  const useTails = unique([tails.primary, tails.secondary, tails.tertiary, base.tails.tail1, base.tails.tail2]);
-  const baseNums = unique([base.chot?.n, base.kem?.n].filter(x=>x!==undefined && x!==null));
-
-  for(const tailAnchor of useTails){
-    for(let h=0; h<=9; h++){
-      const n = h*10 + tailAnchor;
-      const traps = [];
-      let score = 0;
-
-      const f2 = mapN2.get(n)||0;
-      const f1 = mapN1.get(n)||0;
-      const f0 = mapN.get(n)||0;
-      const headDiff01 = hcN[h] - hcN1[h];
-      const headDiff12 = hcN1[h] - hcN2[h];
-      const tailDiff01 = tcN[tailAnchor] - tcN1[tailAnchor];
-      const tailStrength = tcN[tailAnchor]*1.28 + tcN1[tailAnchor]*1.0 + tcN2[tailAnchor]*0.72;
-      const support0 = hasPairSupport(n, numsN);
-      const support1 = hasPairSupport(n, numsN1);
-      const daysSeen = countInDays(n,[numsN2,numsN1,numsN]);
-      const isBaseNum = baseNums.includes(n);
-      const isBaseTail = tailAnchor===base.tails.tail1 || tailAnchor===base.tails.tail2;
-
-      score += tailStrength * 0.52;
-      score += headDiff01 * 1.85;
-      score += headDiff12 * 0.55;
-      score += tailDiff01 * 0.65;
-
-      if(f0===1) score += 2.5;
-      if(f0===0 && f1>0) score += 1.0;
-      if(f0>=2){ score -= 4.6; traps.push('ra dày D0'); }
-      if(f1>0 && f0>0){ score -= 2.3; traps.push('ra liền D-1/D0'); }
-      if(daysSeen>=3){ score -= 1.9; traps.push('lộ 3 ngày'); }
-
-      score += Math.min(2.0, support0*0.55 + support1*0.32);
-      if((support0 + support1) >= 4) score += 0.6;
-
-      if(f0===0 && f1===0 && (headDiff01>=1 || tailDiff01>=1)) score += 0.8;
-
-      if(tcN[tailAnchor] >= 4 && tcN1[tailAnchor] >= 3){ score -= 1.8; traps.push('đuôi nóng quá'); }
-      if(tcN[tailAnchor] === 0 && tcN1[tailAnchor] === 0){ score -= 1.0; traps.push('đuôi lạnh'); }
-      if(headDiff01 <= -2){ score -= 1.8; traps.push('đầu hụt'); }
-      if(hcN[h] >= 5 && f0===0){ score -= 1.1; traps.push('đầu đông giả'); }
-      if(f0===1 && support0===0){ score -= 0.9; traps.push('ló lẻ'); }
-
-      if(f1>0 && f0===0 && support1>=1) score += 0.8;
-      if(f2>0 && f1===0 && f0===0 && headDiff01>=1) score += 0.5;
-
-      if(isBaseTail) score += 0.9;
-      if(isBaseNum) score += 1.1;
-      if(!isBaseTail && !isBaseNum && headDiff01<=1) { score -= 0.9; traps.push('lệch vô ích'); }
-      if(!isBaseTail && !isBaseNum && support0+support1<2) { score -= 0.8; traps.push('lệch mỏng'); }
-
-      cand.push({n, tailAnchor, score: +score.toFixed(2), traps: unique(traps),
-        meta:{f2,f1,f0, headDiff01, tailDiff01, support0, support1, daysSeen, tailStrength: +tailStrength.toFixed(2), isBaseTail, isBaseNum}});
-    }
-  }
-
-  cand.sort((a,b)=>
-    (b.score-a.score) ||
-    (a.traps.length-b.traps.length) ||
-    ((b.meta.isBaseNum?1:0)-(a.meta.isBaseNum?1:0)) ||
-    (a.meta.f0-b.meta.f0) ||
-    (a.n-b.n)
-  );
-
-  return {cand, tails, base};
-}
-
-function evaluateCandidateAgainstBase(x, base){
-  let val = x.score;
-  if(x.meta.isBaseNum) val += 0.9;
-  if(x.meta.isBaseTail) val += 0.45;
-  if(base.tier==='REAL+' && !x.meta.isBaseTail) val -= 0.7;
-  if(base.tier==='REAL' && !x.meta.isBaseTail) val -= 0.35;
-  if(x.traps.includes('lệch vô ích')) val -= 1.0;
-  if(x.traps.includes('lệch mỏng')) val -= 0.8;
-  return +val.toFixed(2);
-}
-
-function classifyPower(top1, top2, finalMode, base, tailMeta){
-  const gap = (top1?.score ?? 0) - (top2?.score ?? 0);
-  const topTraps = top1?.traps || [];
-  const tailTraps = tailMeta?.trap || [];
-  const trapCount = unique([...topTraps, ...tailTraps]).length;
-  const safeAgree = top1?.meta?.isBaseNum || top1?.meta?.isBaseTail;
-  const dirtyTail = tailTraps.includes('đuôi xả') || tailTraps.includes('đuôi dày');
-  const hotTop = topTraps.includes('đuôi nóng quá') || topTraps.includes('ra dày D0') || topTraps.includes('ra liền D-1/D0');
-  const thinBreak = topTraps.includes('lệch vô ích') || topTraps.includes('lệch mỏng');
-
-  if(finalMode==='BASE' && !dirtyTail && !hotTop && (base.tier==='REAL+' || base.tier==='REAL') && trapCount<=1 && gap>=1.05) return 'MẠNH';
-  if(finalMode==='SHARP' && safeAgree && !dirtyTail && !hotTop && !thinBreak && (top1?.score ?? 0)>=8.3 && gap>=1.75 && trapCount===0) return 'MẠNH';
-  if(!dirtyTail && !thinBreak && (top1?.score ?? 0)>=6.8 && gap>=0.95 && trapCount<=2) return 'VỪA';
-  if((top1?.score ?? 0)>=6.0 && gap>=0.55) return 'VỪA';
+function classifyPower(chot, kem){
+  const gap=+(chot.score-kem.score).toFixed(2);
+  const bad = chot.traps.filter(x=>['đuôi xả','đuôi nóng','lộ 3 ngày','đầu đông giả'].includes(x)).length;
+  if(chot.score>=9.0 && gap>=1.2 && bad===0) return 'MẠNH';
+  if(chot.score>=5.0 && gap>=0.55 && bad<=1) return 'VỪA';
   return 'NHẸ';
 }
+function powerClass(p){return p==='MẠNH'?'strong':(p==='VỪA'?'medium':'light');}
 
-function powerClass(p){ return p==='MẠNH' ? 'strong' : (p==='VỪA' ? 'medium' : 'light'); }
-
-function pickFusion(numsN2, numsN1, numsN){
-  const {cand, tails, base} = buildCandidates(numsN2, numsN1, numsN);
-  if(!cand.length || !base.chot) return null;
-
-  const byNum = new Map(cand.map(x=>[x.n,x]));
-  const safe1 = byNum.get(base.chot.n) || cand[0];
-  const safe2 = byNum.get(base.kem?.n) || cand.find(x=>x.n!==safe1.n) || cand[1] || safe1;
-
-  let sharp = cand[0];
-  const sharp2 = cand.find(x=>x.n!==sharp.n) || safe2;
-
-  let finalMode = 'BASE';
-  let top1 = safe1;
-  let top2 = safe2;
-
-  const sharpEdge = evaluateCandidateAgainstBase(sharp, base) - evaluateCandidateAgainstBase(safe1, base);
-  const sharpTailMeta = tails.meta.find(x=>x.tail===sharp.tailAnchor) || {trap:[]};
-  const safeTailMeta = tails.meta.find(x=>x.tail===safe1.tailAnchor) || {trap:[]};
-  const sharpDirtyTail = sharpTailMeta.trap.includes('đuôi xả') || sharpTailMeta.trap.includes('đuôi dày');
-  const safeDirtyTail = safeTailMeta.trap.includes('đuôi xả') || safeTailMeta.trap.includes('đuôi dày');
-  const sharpHot = sharp.traps.includes('đuôi nóng quá') || sharp.traps.includes('ra dày D0') || sharp.traps.includes('ra liền D-1/D0');
-  const sharpClean = sharp.traps.length <= safe1.traps.length;
-  const sharpSupported = (sharp.meta.support0 + sharp.meta.support1) >= Math.max(2, (safe1.meta.support0 + safe1.meta.support1) - 1);
-  const sharpNotThin = !sharp.traps.includes('lệch mỏng') && !sharp.traps.includes('lệch vô ích');
-  const baseWeak = base.tier==='RICKY' || base.margin < 1.0 || safe1.traps.length >= 2 || safeDirtyTail;
-  const sameTailUpgrade = sharp.tailAnchor===safe1.tailAnchor && sharp.score >= safe1.score + 0.55 && sharp.traps.length <= safe1.traps.length && !sharpHot;
-  const cleanBreak = sharpEdge >= 1.35 && sharpClean && sharpSupported && sharpNotThin && !sharpDirtyTail && !sharpHot;
-  const allowSharp = sameTailUpgrade || (baseWeak && cleanBreak) || (sharpEdge>=1.95 && sharpClean && sharpSupported && !sharpDirtyTail && !sharpHot);
-
-  if(allowSharp){
-    finalMode = 'SHARP';
-    top1 = sharp;
-    top2 = sharp2;
+function runSelector(numsN2, numsN1, numsN){
+  const rows=[];
+  for(let num=0; num<=99; num++){
+    const ft=featuresFor(num, numsN2, numsN1, numsN);
+    rows.push({n:num, score:scoreNum(ft), traps:trapList(ft), ft});
   }
-
-  if(top1.n===top2.n) top2 = cand.find(x=>x.n!==top1.n) || safe2 || sharp2 || top1;
-
-  let kem = top2;
-  for(const x of cand.slice(0,10)){
-    if(x.n===top1.n) continue;
-    if(finalMode==='BASE' && x.n===safe2.n){ kem = x; break; }
-    if(finalMode==='SHARP'){
-      if(x.tailAnchor===top1.tailAnchor && x.score < top1.score - 1.5) continue;
-      kem = x; break;
-    }
-  }
-
-  const trapSummary = unique([
-    ...top1.traps,
-    ...(tails.meta.find(x=>x.tail===top1.tailAnchor)?.trap || []),
-    ...(finalMode==='SHARP' && !top1.meta.isBaseTail ? ['bẻ khỏi safe-base'] : [])
-  ]).slice(0,4);
-
-  const power = classifyPower(top1, kem, finalMode, base);
-
-  return {
-    chot: top1,
-    kem,
-    power,
-    finalMode,
-    base,
-    trapSummary,
-    tails,
-    topView: cand.slice(0,10)
-  };
+  rows.sort((a,b)=>(b.score-a.score)||(a.n-b.n));
+  const chot = rows[0];
+  const kem = rows.find(x=>x.n!==chot.n) || rows[1] || rows[0];
+  const mode = (chot.score-kem.score>=1.2 && !chot.traps.includes('đuôi xả') && !chot.traps.includes('lộ 3 ngày')) ? 'RESULT' : 'SAFE';
+  const power = classifyPower(chot, kem);
+  return {rows, chot, kem, power, mode};
 }
 
 function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch{return [];} }
 function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
 function uuid(){ try{return crypto.randomUUID();}catch{return String(Date.now())+Math.random().toString(16).slice(2);} }
 function isTrue(v){ return v===true || v==='true' || v===1 || v==='1'; }
-
-function maxMissStreakChot(arrChrono){
-  let best=0, cur=0;
-  for(const it of arrChrono){ if(isTrue(it.hitChot)) cur=0; else { cur++; best=Math.max(best,cur); } }
-  return best;
-}
+function maxMissStreakChot(arrChrono){ let best=0, cur=0; for(const it of arrChrono){ if(isTrue(it.hitChot)) cur=0; else {cur++; best=Math.max(best,cur);} } return best; }
 
 function updateUI(){
-  const arr = load();
-  const total = arr.length;
-  const hitsChot = arr.filter(x=>isTrue(x.hitChot)).length;
-  const hitsKem = arr.filter(x=>isTrue(x.hitKem)).length;
-  const hitsAny = arr.filter(x=>isTrue(x.anyHit)).length;
-
-  document.getElementById('kTotal').textContent = total;
-  document.getElementById('kRateChot').textContent = total ? Math.round(hitsChot/total*100)+'%' : '0%';
-  document.getElementById('kRateKem').textContent = total ? Math.round(hitsKem/total*100)+'%' : '0%';
-  document.getElementById('kRateAny').textContent = total ? Math.round(hitsAny/total*100)+'%' : '0%';
-  document.getElementById('kMiss').textContent = maxMissStreakChot(arr);
-
-  const tb = document.getElementById('hist');
-  tb.innerHTML = '';
+  const arr=load();
+  const total=arr.length, hitsChot=arr.filter(x=>isTrue(x.hitChot)).length, hitsKem=arr.filter(x=>isTrue(x.hitKem)).length, hitAny=arr.filter(x=>isTrue(x.hitChot)||isTrue(x.hitKem)).length;
+  document.getElementById('kTotal').textContent=total;
+  document.getElementById('kRateChot').textContent=total?((hitsChot*100/total).toFixed(1)+'%'):'0%';
+  document.getElementById('kRateKem').textContent=total?((hitsKem*100/total).toFixed(1)+'%'):'0%';
+  document.getElementById('kRateAny').textContent=total?((hitAny*100/total).toFixed(1)+'%'):'0%';
+  document.getElementById('kMiss').textContent=maxMissStreakChot(arr);
+  const tb=document.getElementById('hist'); tb.innerHTML='';
   arr.forEach((x,idx)=>{
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${idx+1}</td>
-      <td>${x.date||''}</td>
-      <td><b class="mono">${pad2(x.chot)}</b><br><span class="small">${x.chotScore ?? ''}</span></td>
-      <td><b class="mono">${pad2(x.kem)}</b><br><span class="small">${x.kemScore ?? ''}</span></td>
-      <td class="${powerClass(x.power)}">${x.power||''}<br><span class="small">${x.finalMode||''}</span></td>
-      <td class="small">${(x.traps||[]).join(' • ') || '-'}</td>
-      <td class="${isTrue(x.hitChot)?'hit':'miss'}">${isTrue(x.hitChot)?'TRÚNG':'SỊT'}</td>
-      <td class="${isTrue(x.hitKem)?'hit':'miss'}">${isTrue(x.hitKem)?'TRÚNG':'SỊT'}</td>
-      <td><button class="danger" onclick="removeRow('${x.id}')">X</button></td>`;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${idx+1}</td><td>${x.date||''}</td><td><b>${pad2(x.chot)}</b></td><td>${pad2(x.kem)}</td><td class="${powerClass(x.power)}">${x.power}</td><td>${x.mode||''}</td><td>${(x.traps||[]).join(' • ')||'-'}</td><td class="${isTrue(x.hitChot)?'hit':'miss'}">${isTrue(x.hitChot)?'TRÚNG':'SỊT'}</td><td class="${isTrue(x.hitKem)?'hit':'miss'}">${isTrue(x.hitKem)?'TRÚNG':'SỊT'}</td><td><button class="ghost" onclick="delRow('${x.id}')">X</button></td>`;
     tb.appendChild(tr);
   });
-
-  document.getElementById('btnUndo').disabled = arr.length===0;
 }
+function delRow(id){ const arr=load().filter(x=>x.id!==id); save(arr); updateUI(); }
 
-function removeRow(id){
-  const arr = load().filter(x=>x.id!==id);
-  save(arr);
-  updateUI();
-}
-
-document.getElementById('btnClearAll').addEventListener('click', ()=>{
-  if(!confirm('Xoá toàn bộ lịch sử?')) return;
-  localStorage.removeItem(KEY);
-  updateUI();
-});
-
-document.getElementById('btnUndo').addEventListener('click', ()=>{
-  const arr = load();
-  if(!arr.length) return;
-  arr.pop();
-  save(arr);
-  updateUI();
-});
-
-document.getElementById('btnPick').addEventListener('click', ()=>{
-  const numsN  = parseNums(document.getElementById('txtN').value);
-  const numsN1 = parseNums(document.getElementById('txtN1').value);
-  const numsN2 = parseNums(document.getElementById('txtN2').value);
-  if(!numsN.length || !numsN1.length || !numsN2.length){
-    alert('Thiếu dữ liệu. Dán đủ 3 ngày N, N-1, N-2.');
-    return;
-  }
-
-  const res = pickFusion(numsN2, numsN1, numsN);
-  if(!res){
-    alert('Không chốt được.');
-    return;
-  }
-  lastPick = res;
-
-  const topViewHtml = res.topView.map((x,i)=>
-    `<div>${i+1}. <b class="mono">${pad2(x.n)}</b> <span class="score">${x.score}</span> <span class="small">[đuôi ${x.tailAnchor}] ${x.traps.join(', ') || 'sạch'}</span></div>`
-  ).join('');
-
-  const tailsHtml = res.tails.meta.slice(0,4).map(x=>
-    `<div>Đuôi <b>${x.tail}</b>: ${x.finalScore.toFixed(2)} <span class="small">(3 ngày=${x.c3}, D0=${x.cN}${x.trap.length ? ', '+x.trap.join(', ') : ''})</span></div>`
-  ).join('');
-
-  const trapTxt = res.trapSummary.length ? res.trapSummary.join(' • ') : 'khá sạch';
-
-  document.getElementById('resultBox').innerHTML = `
-    <div class="grid2">
-      <div>
-        <div class="small">CHỐT <span class="pill" style="margin-left:6px">mode: ${res.finalMode==='BASE'?'safe-base':'sharp'}</span></div>
-        <div class="big mono">${pad2(res.chot.n)}</div>
-        <div class="small">Điểm: <b>${res.chot.score}</b> • Đuôi ${res.chot.tailAnchor}</div>
-        <div class="small">Độ vào: <span class="${powerClass(res.power)}">${res.power}</span></div>
-      </div>
-      <div>
-        <div class="small">KÈM</div>
-        <div class="big mono">${pad2(res.kem.n)}</div>
-        <div class="small">Điểm: <b>${res.kem.score}</b> • Đuôi ${res.kem.tailAnchor}</div>
-        <div class="small">Bẫy cần nhớ: <span class="warn">${trapTxt}</span></div>
-        <div class="small">Safe-base: <b class="mono">${pad2(res.base.chot.n)}</b> (${res.base.tier}, margin ${res.base.margin})</div>
-      </div>
+function renderResult(p){
+  const top=p.rows.slice(0,10).map(x=>`<tr><td><b>${pad2(x.n)}</b></td><td><b>${x.score.toFixed(2)}</b></td><td>${(x.traps||[]).join(' • ')||'-'}</td><td>h${x.ft.raw.h} / t${x.ft.raw.t}</td><td>${x.ft.raw.f2}-${x.ft.raw.f1}-${x.ft.raw.f0}</td></tr>`).join('');
+  const box=document.getElementById('resultBox');
+  box.innerHTML=`
+    <div class="row">
+      <div><div class="small">CHỐT</div><div class="big mono">${pad2(p.chot.n)}</div></div>
+      <div><div class="small">KÈM</div><div class="big mono">${pad2(p.kem.n)}</div></div>
+      <div><div class="small">ĐỘ VÀO</div><div class="big ${powerClass(p.power)}" style="font-size:26px">${p.power}</div></div>
     </div>
     <div class="sep"></div>
-    <div class="grid2">
-      <div class="codebox small"><b>Top đuôi sau lọc:</b><br>${tailsHtml}</div>
-      <div class="codebox small"><b>Top ứng viên:</b><br>${topViewHtml}</div>
+    <div class="small">
+      <span class="pill">Mode: ${p.mode}</span>
+      <span class="pill">Score chốt: ${p.chot.score.toFixed(2)}</span>
+      <span class="pill">Gap: ${(p.chot.score-p.kem.score).toFixed(2)}</span>
+      <span class="pill">f2-f1-f0: ${p.chot.ft.raw.f2}-${p.chot.ft.raw.f1}-${p.chot.ft.raw.f0}</span>
     </div>
-  `;
-
-  document.getElementById('btnHit').disabled = false;
-  document.getElementById('btnMiss').disabled = false;
-});
-
-function saveResult(hitChot){
-  if(!lastPick) return;
-  const arr = load();
-  const rec = {
-    id: uuid(),
-    date: document.getElementById('dateTarget').value.trim(),
-    chot: lastPick.chot.n,
-    kem: lastPick.kem.n,
-    chotScore: lastPick.chot.score,
-    kemScore: lastPick.kem.score,
-    power: lastPick.power,
-    finalMode: lastPick.finalMode,
-    traps: lastPick.trapSummary,
-    hitChot: !!hitChot,
-    hitKem: false,
-    anyHit: !!hitChot
-  };
-  arr.push(rec);
-  save(arr);
-  updateUI();
+    <div style="margin-top:8px" class="note"><b>Note chốt:</b> ${(p.chot.traps||[]).join(' • ') || 'khá sạch'}</div>
+    <div class="codebox" style="margin-top:10px"><b>Top ứng viên selector lõi</b><table><thead><tr><th>Số</th><th>Score</th><th>Note</th><th>H/T</th><th>F2-F1-F0</th></tr></thead><tbody>${top}</tbody></table></div>`;
 }
 
-document.getElementById('btnHit').addEventListener('click', ()=> saveResult(true));
-document.getElementById('btnMiss').addEventListener('click', ()=> saveResult(false));
+document.getElementById('btnPick').addEventListener('click', ()=>{
+  const numsN=parseNums(document.getElementById('txtN').value), numsN1=parseNums(document.getElementById('txtN1').value), numsN2=parseNums(document.getElementById('txtN2').value);
+  if(!numsN.length||!numsN1.length||!numsN2.length){ alert('Nhập đủ 3 ngày.'); return; }
+  const p=runSelector(numsN2, numsN1, numsN);
+  renderResult(p);
+  lastPick={ id:uuid(), date:document.getElementById('dateTarget').value.trim(), chot:p.chot.n, kem:p.kem.n, power:p.power, mode:p.mode, traps:p.chot.traps, hitChot:null, hitKem:null };
+  document.getElementById('btnHit').disabled=false; document.getElementById('btnMiss').disabled=false; document.getElementById('btnUndo').disabled=false;
+});
 
+document.getElementById('btnHit').addEventListener('click', ()=>{ if(!lastPick) return; const arr=load(); arr.push({...lastPick, hitChot:true, hitKem:false}); save(arr); lastPick=null; updateUI(); document.getElementById('btnHit').disabled=true; document.getElementById('btnMiss').disabled=true; });
+document.getElementById('btnMiss').addEventListener('click', ()=>{ if(!lastPick) return; const arr=load(); arr.push({...lastPick, hitChot:false, hitKem:false}); save(arr); lastPick=null; updateUI(); document.getElementById('btnHit').disabled=true; document.getElementById('btnMiss').disabled=true; });
+document.getElementById('btnUndo').addEventListener('click', ()=>{ const arr=load(); arr.pop(); save(arr); updateUI(); });
+document.getElementById('btnClearAll').addEventListener('click', ()=>{ if(confirm('Xoá toàn bộ lịch sử?')){ save([]); updateUI(); } });
 updateUI();
 </script>
 </body>
