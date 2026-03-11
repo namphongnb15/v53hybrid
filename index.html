@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SXMB v5.3 HYBRID LOCKED — CHỐT CHUẨN</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:16px;background:#fafafa;color:#111}
+  h1{font-size:18px;margin:0 0 6px}
+  .small{font-size:12px;color:#666;line-height:1.45}
+  .card{background:#fff;border:1px solid #e6e6e6;border-radius:14px;padding:12px;margin-top:12px}
+  textarea,input{width:100%;padding:10px;border:1px solid #ccc;border-radius:12px;font-size:14px;box-sizing:border-box}
+  textarea{min-height:160px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+  button{padding:8px 12px;border:0;border-radius:12px;font-weight:900;cursor:pointer}
+  .primary{background:#111;color:#fff}
+  .good{background:#eaffea;color:#064}
+  .bad{background:#ffecec;color:#700}
+  .ghost{background:#f1f1f1}
+  .danger{background:#ffecec;color:#700}
+  .sep{height:1px;background:#eee;margin:12px 0}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  @media (max-width:860px){ .grid3{grid-template-columns:1fr} }
+  @media (max-width:520px){ .grid2{grid-template-columns:1fr} }
+  .big{font-size:34px;font-weight:950;letter-spacing:0.5px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#f2f2f2;font-size:12px;margin-right:6px;margin-bottom:4px}
+  .tier{font-weight:950}
+  .tplus{color:#0a7a0a}
+  .treal{color:#1a5fb4}
+  .tricky{color:#8a2be2}
+  .risk-low{color:#0a7a0a;font-weight:950}
+  .risk-mid{color:#c48a00;font-weight:950}
+  .risk-high{color:#c00000;font-weight:950}
+  .flag{display:inline-block;padding:4px 8px;border-radius:999px;background:#f6f6f6;font-size:12px;margin:4px 6px 0 0}
+  .flag.warn{background:#fff3cd;color:#7a5a00}
+  .flag.bad{background:#ffe6e6;color:#8a0000}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{border-bottom:1px solid #eee;padding:8px 6px;font-size:13px;text-align:left;vertical-align:top}
+  th{background:#fafafa;position:sticky;top:0}
+  .hit{color:#0a7a0a;font-weight:950}
+  .miss{color:#c00000;font-weight:950}
+</style>
+</head>
+<body>
+
+<h1>SXMB v5.3 HYBRID LOCKED — CHỐT CHUẨN</h1>
+<div class="small">
+  <span class="pill">Hybrid từ 2 bản v5.3</span>
+  <span class="pill">Giữ quét đủ 10 đầu</span>
+  <span class="pill">Có lọc dump/xả</span>
+  <span class="pill">Có hạ tầng khi gặp bẫy</span>
+  <div style="margin-top:6px">Mục tiêu: chọn <b>1 con CHỐT</b> + <b>1 con PHỤ</b>, nhưng tránh bẫy kiểu 3/3 – 5/3 – 10/3 tốt hơn hai bản cũ.</div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <b>Ngày N</b>
+    <div class="row">
+      <button class="ghost" onclick="fillSample('txtN')">Mẫu</button>
+      <button class="ghost" onclick="clearBox('txtN')">Xoá</button>
+    </div>
+  </div>
+  <textarea id="txtN" placeholder="DB: 82438
+G1: 32172
+G2: 39869 21073
+G3: 48067 07113 74630 05458 91202 00608
+G4: 1508 4847 5535 3417
+G5: 1130 7400 4663 1636 7725 6936
+G6: 768 195 519
+G7: 70 95 10 43"></textarea>
+</div>
+
+<div class="card">
+  <div class="row">
+    <b>Ngày N-1</b>
+    <div class="row">
+      <button class="ghost" onclick="fillSample('txtN1')">Mẫu</button>
+      <button class="ghost" onclick="clearBox('txtN1')">Xoá</button>
+    </div>
+  </div>
+  <textarea id="txtN1"></textarea>
+</div>
+
+<div class="card">
+  <div class="row">
+    <b>Ngày N-2</b>
+    <div class="row">
+      <button class="ghost" onclick="fillSample('txtN2')">Mẫu</button>
+      <button class="ghost" onclick="clearBox('txtN2')">Xoá</button>
+    </div>
+  </div>
+  <textarea id="txtN2"></textarea>
+</div>
+
+<div class="card">
+  <div class="row" style="align-items:flex-end">
+    <div style="flex:1">
+      <b>Ngày soi (N+1)</b>
+      <input id="dateTarget" placeholder="vd 11/3" class="mono">
+    </div>
+    <button class="primary" id="btnPick">PHÂN TÍCH & CHỐT</button>
+  </div>
+
+  <div class="sep"></div>
+  <div id="resultBox" class="small">Chưa chốt.</div>
+
+  <div class="row" style="margin-top:10px">
+    <button class="good" id="btnHit" disabled>✅ Lưu TRÚNG</button>
+    <button class="bad" id="btnMiss" disabled>❌ Lưu SỊT</button>
+    <button class="danger" id="btnUndo" disabled>↩︎ Xoá bản ghi gần nhất</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="grid2">
+    <div>
+      <b>Thống kê CHỐT</b>
+      <div class="small" style="margin-top:6px;line-height:1.5">
+        Tổng: <b id="kTotal">0</b><br>
+        % Trúng con CHỐT: <b id="kRateChot">0%</b><br>
+        Chuỗi sịt dài nhất: <b id="kMiss">0</b>
+      </div>
+    </div>
+    <div>
+      <b>Tham khảo</b>
+      <div class="small" style="margin-top:6px;line-height:1.5">
+        % Trúng con PHỤ: <b id="kRatePhu">0%</b><br>
+        % Trúng ≥1/2: <b id="kRateAny">0%</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <b>Lịch sử</b>
+    <span class="pill">localStorage</span>
+    <button class="danger" id="btnClearAll">Xoá toàn bộ lịch sử</button>
+  </div>
+  <div style="max-height:420px;overflow:auto;margin-top:10px">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Ngày</th>
+          <th>Con CHỐT</th>
+          <th>Tầng</th>
+          <th>Con PHỤ</th>
+          <th>Risk</th>
+          <th>KQ chốt</th>
+          <th>KQ phụ</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="hist"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const KEY = 'sxmb_v53_hybrid_locked_v1';
+
+function clearBox(id){ document.getElementById(id).value=''; }
+function pad2(n){ return String(n).padStart(2,'0'); }
+function fillSample(id){
+  document.getElementById(id).value =
+`DB: 82438
+G1: 32172
+G2: 39869 21073
+G3: 48067 07113 74630 05458 91202 00608
+G4: 1508 4847 5535 3417
+G5: 1130 7400 4663 1636 7725 6936
+G6: 768 195 519
+G7: 70 95 10 43`;
+}
+
+function parseNums(text){
+  const raw = String(text||'').replace(/\u00A0/g,' ');
+  const lines = raw.split(/\r?\n/);
+  const out = [];
+
+  function pushChunks(digits, chunkLen){
+    if (!digits) return;
+    const runs = digits.match(/\d+/g) || [];
+    if (runs.length >= 2){
+      for (const r of runs){
+        if (r.length >= 2){
+          const num = parseInt(r.slice(-2), 10);
+          if (!Number.isNaN(num) && num>=0 && num<=99) out.push(num);
+        }
+      }
+      return;
+    }
+    const s = runs.join('');
+    if (!s) return;
+    if (chunkLen && s.length >= chunkLen){
+      const nChunks = Math.floor(s.length / chunkLen);
+      for (let i=0;i<nChunks;i++){
+        const chunk = s.slice(i*chunkLen, i*chunkLen + chunkLen);
+        const num = parseInt(chunk.slice(-2), 10);
+        if (!Number.isNaN(num) && num>=0 && num<=99) out.push(num);
+      }
+      return;
+    }
+    if (s.length >= 2){
+      const num = parseInt(s.slice(-2), 10);
+      if (!Number.isNaN(num) && num>=0 && num<=99) out.push(num);
+    }
+  }
+
+  function labelChunkLen(lbl){
+    const L = lbl.toUpperCase().replace(/\s+/g,'');
+    if (L==='DB' || L==='ĐB') return 5;
+    if (L==='G1' || L==='G.1') return 5;
+    if (L==='G2' || L==='G.2') return 5;
+    if (L==='G3' || L==='G.3') return 5;
+    if (L==='G4' || L==='G.4') return 4;
+    if (L==='G5' || L==='G.5') return 4;
+    if (L==='G6' || L==='G.6') return 3;
+    if (L==='G7' || L==='G.7') return 2;
+    return null;
+  }
+
+  for (const line of lines){
+    const L = line.trim();
+    if (!L) continue;
+    const m = L.match(/^(ĐB|DB|G\.?\s*1|G\.?\s*2|G\.?\s*3|G\.?\s*4|G\.?\s*5|G\.?\s*6|G\.?\s*7)\s*[^\d]*\s*/i);
+    if (m){
+      const label = m[1];
+      const rest = L.slice(m[0].length);
+      pushChunks(rest, labelChunkLen(label));
+      continue;
+    }
+    const runs = L.match(/\d+/g) || [];
+    for (const r of runs){
+      if (r.length >= 2){
+        const num = parseInt(r.slice(-2), 10);
+        if (!Number.isNaN(num) && num>=0 && num<=99) out.push(num);
+      }
+    }
+  }
+  return out;
+}
+
+function head(n){ return Math.floor(n/10); }
+function tail(n){ return n%10; }
+function freqMap(nums){ const m=new Map(); for(const n of nums) m.set(n,(m.get(n)||0)+1); return m; }
+function headCounts(nums){ const c=Array(10).fill(0); for(const n of nums) c[head(n)]++; return c; }
+function tailCounts(nums){ const c=Array(10).fill(0); for(const n of nums) c[tail(n)]++; return c; }
+function topIndices(counts){ const arr=counts.map((v,i)=>({i,v})); arr.sort((a,b)=>(b.v-a.v)||(a.i-b.i)); return arr; }
+function uniq(nums){ return [...new Set(nums)]; }
+
+function chooseTailAnchorsHybrid(numsN2, numsN1, numsN){
+  const all=[...numsN2,...numsN1,...numsN];
+  const t3=tailCounts(all);
+  const tN=tailCounts(numsN);
+  const tN1=tailCounts(numsN1);
+
+  const raw = [];
+  for(let d=0; d<10; d++){
+    const raw3 = t3[d];
+    const dump = (raw3>=9 && tN[d]>=4) ? 1 : 0;
+    const heavyNow = (tN[d]>=5) ? 1 : 0;
+    const overHot = (tN[d]>tN1[d] && tN[d]>=4) ? 1 : 0;
+    const freeze = (tN[d]===0 && tN1[d]===0 && raw3<=2) ? 1 : 0;
+    const adj = raw3*2 - dump*5 - heavyNow*2 - overHot*1 - freeze*1;
+    raw.push({tail:d, raw3, n:tN[d], n1:tN1[d], adj, dump, heavyNow, overHot, freeze});
+  }
+  raw.sort((a,b)=>(b.adj-a.adj)||(b.raw3-a.raw3)||(a.tail-b.tail));
+  return raw;
+}
+
+function scoreCandidatesHybrid(numsN2, numsN1, numsN, tailAnchor){
+  const mapN=freqMap(numsN), mapN1=freqMap(numsN1), mapN2=freqMap(numsN2);
+  const hcN=headCounts(numsN), hcN1=headCounts(numsN1), hcN2=headCounts(numsN2);
+  const candidates=[];
+  for(let h=0; h<=9; h++) candidates.push(h*10 + tailAnchor);
+
+  const scored=candidates.map(n=>{
+    const fN=mapN.get(n)||0;
+    const fN1=mapN1.get(n)||0;
+    const fN2=mapN2.get(n)||0;
+    const dh1 = hcN[head(n)] - hcN1[head(n)];
+    const dh2 = hcN1[head(n)] - hcN2[head(n)];
+
+    let score=0;
+    if(fN===0 && fN1>0) score += 1;         // có bóng trước, chưa ló hôm nay
+    if(fN===1) score += 3;                  // vừa ló 1 lần là tín hiệu tốt vừa phải
+    if(fN>=2) score -= 4;                   // ra dày trong ngày gần nhất
+    if(fN1>0 && fN>0) score -= 2;           // dính N-1 và N -> dễ xả
+    if(fN2>0 && fN1>0 && fN===0) score += 1; // nghỉ 1 nhịp sau chuỗi cũ
+    if(dh1>=1) score += 2;                  // đầu đang tăng lực ở N
+    if(dh1>=2) score += 1;
+    if(dh1<0) score -= 1;
+    if(dh2>=1 && dh1>=0) score += 1;        // đầu có nền từ trước
+    if(fN>0 && fN1>0 && fN2>0) score -= 1;  // bám 3 ngày liên tục -> bớt tin
+
+    const reasons=[];
+    if(fN===1) reasons.push('N ló 1');
+    if(fN>=2) reasons.push('N ra dày');
+    if(fN1>0 && fN>0) reasons.push('dính N-1 & N');
+    if(dh1>=1) reasons.push('đầu tăng');
+    if(fN===0 && fN1>0) reasons.push('ẩn lại sau N-1');
+
+    return {n, score, fN, fN1, fN2, dh1, reasons};
+  });
+
+  scored.sort((a,b)=>
+    (b.score-a.score) ||
+    (a.fN-b.fN) ||
+    (b.dh1-a.dh1) ||
+    (a.n-b.n)
+  );
+  return scored;
+}
+
+function riskText(r){
+  if(r==='LOW') return '<span class="risk-low">🟢 Ổn</span>';
+  if(r==='MID') return '<span class="risk-mid">🟡 Trung tính</span>';
+  return '<span class="risk-high">🔴 Nguy hiểm</span>';
+}
+
+function tierClass(t){
+  if(t==='REAL+') return 'tplus';
+  if(t==='REAL') return 'treal';
+  return 'tricky';
+}
+
+function downgradeTier(t, steps){
+  const order=['REAL+','REAL','RICKY'];
+  let idx=order.indexOf(t);
+  if(idx<0) idx=2;
+  idx=Math.min(order.length-1, idx+steps);
+  return order[idx];
+}
+
+function analyze(numsN2, numsN1, numsN){
+  const tails = chooseTailAnchorsHybrid(numsN2, numsN1, numsN);
+  const primary = tails[0];
+  const secondary = tails.find(x=>x.tail!==primary.tail) || tails[1] || primary;
+  const tertiary = tails.find(x=>x.tail!==primary.tail && x.tail!==secondary.tail) || secondary;
+
+  const s1 = scoreCandidatesHybrid(numsN2, numsN1, numsN, primary.tail);
+  const s2 = scoreCandidatesHybrid(numsN2, numsN1, numsN, secondary.tail);
+
+  const top1 = s1[0] || null;
+  const top1b = s1[1] || top1;
+  const top2 = s2[0] || null;
+  const margin1 = (top1 && top1b) ? Math.abs(top1.score - top1b.score) : 0;
+  const tailGap = primary.adj - secondary.adj;
+
+  let flags=[];
+  let risk='LOW';
+  let tier='RICKY';
+
+  if(primary.dump || primary.heavyNow) flags.push({type:'bad', text:'Đuôi nền dễ dump/xả'});
+  if(tailGap<=1) flags.push({type:'warn', text:'Sai đuôi nền / đồng thuận yếu'});
+  if(margin1<=1) flags.push({type:'warn', text:'Top1 không tách rõ top2'});
+  if(top1 && top1.fN>=2) flags.push({type:'bad', text:'Con chốt ra dày ở N'});
+  if(top1 && top1.fN>0 && top1.fN1>0) flags.push({type:'warn', text:'Con chốt dính N-1 & N'});
+  if(primary.adj<=2) flags.push({type:'warn', text:'Nền đuôi không sạch'});
+  if(primary.tail===secondary.tail || secondary.adj<=1) flags.push({type:'warn', text:'Con phụ không thật sự cứu nền'});
+
+  if(margin1>=3 && tailGap>=2 && !primary.dump && !primary.heavyNow) tier='REAL+';
+  else if(margin1>=2 && tailGap>=1 && !primary.dump) tier='REAL';
+  else tier='RICKY';
+
+  let downgrade = 0;
+  const badCount = flags.filter(f=>f.type==='bad').length;
+  const warnCount = flags.filter(f=>f.type==='warn').length;
+
+  if(badCount>=1) downgrade += 1;
+  if(warnCount>=3) downgrade += 1;
+  if(primary.dump || (tailGap<=1 && margin1<=1)) risk='HIGH';
+  else if(badCount>=1 || warnCount>=2) risk='MID';
+  else risk='LOW';
+
+  tier = downgradeTier(tier, downgrade);
+
+  let mode='CHỐT MẠNH';
+  if(tier==='REAL' || risk==='MID') mode='CHỐT VỪA';
+  if(tier==='RICKY' || risk==='HIGH') mode='CHỈ THEO DÕI / ĐÁNH NHẸ';
+
+  return {
+    chot: top1 ? top1.n : null,
+    phu: top2 ? top2.n : null,
+    tail1: primary.tail,
+    tail2: secondary.tail,
+    tail3: tertiary.tail,
+    tier,
+    risk,
+    mode,
+    margin1,
+    tailGap,
+    flags,
+    primary,
+    secondary,
+    tertiary,
+    top1,
+    top1b,
+    top2,
+    tailTable: tails.slice(0,5),
+    s1Top: s1.slice(0,4),
+    s2Top: s2.slice(0,4)
+  };
+}
+
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)||'[]'); } catch { return []; } }
+function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
+function uuid(){ try { return crypto.randomUUID(); } catch { return String(Date.now()) + Math.random().toString(16).slice(2); } }
+function isTrue(v){ return v===true || v==='true' || v===1 || v==='1'; }
+function maxMissStreak(arrChrono){ let best=0, cur=0; for(const it of arrChrono){ if(isTrue(it.chotHit)){ cur=0; } else { cur++; best=Math.max(best,cur); } } return best; }
+
+function updateUI(){
+  const arr=load();
+  const total=arr.length;
+  const hitChot=arr.filter(x=>isTrue(x.chotHit)).length;
+  const hitPhu=arr.filter(x=>isTrue(x.phuHit)).length;
+  const hitAny=arr.filter(x=>isTrue(x.chotHit)||isTrue(x.phuHit)).length;
+
+  document.getElementById('kTotal').textContent = String(total);
+  document.getElementById('kRateChot').textContent = total ? Math.round(hitChot/total*100)+'%' : '0%';
+  document.getElementById('kRatePhu').textContent = total ? Math.round(hitPhu/total*100)+'%' : '0%';
+  document.getElementById('kRateAny').textContent = total ? Math.round(hitAny/total*100)+'%' : '0%';
+  document.getElementById('kMiss').textContent = String(maxMissStreak(arr.slice().reverse()));
+
+  const tbody=document.getElementById('hist');
+  tbody.innerHTML='';
+  arr.forEach((x,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td>${i+1}</td>
+      <td class="mono">${x.date||''}</td>
+      <td class="mono"><b>${x.chot||''}</b></td>
+      <td class="tier ${tierClass(x.tier||'RICKY')}">${x.tier||'RICKY'}</td>
+      <td class="mono">${x.phu||''}</td>
+      <td>${x.risk==='LOW'?'🟢':(x.risk==='MID'?'🟡':'🔴')}</td>
+      <td>${isTrue(x.chotHit)?'<span class="hit">✅</span>':'<span class="miss">❌</span>'}</td>
+      <td>${x.phuHit===null||x.phuHit===undefined?'-':(isTrue(x.phuHit)?'<span class="hit">✅</span>':'<span class="miss">❌</span>')}</td>
+      <td><button class="danger" data-del="${x.id}">Xoá</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  tbody.querySelectorAll('button[data-del]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id=btn.getAttribute('data-del');
+      save(load().filter(r=>r.id!==id));
+      updateUI();
+    });
+  });
+
+  document.getElementById('btnUndo').disabled = (total===0);
+}
+
+let lastPick=null;
+
+document.getElementById('btnPick').addEventListener('click', ()=>{
+  const numsN = parseNums(document.getElementById('txtN').value);
+  const numsN1 = parseNums(document.getElementById('txtN1').value);
+  const numsN2 = parseNums(document.getElementById('txtN2').value);
+  const box = document.getElementById('resultBox');
+
+  if(!numsN.length || !numsN1.length || !numsN2.length){
+    box.textContent='Thiếu dữ liệu 3 ngày. Dán đủ N, N-1, N-2.';
+    lastPick=null;
+    document.getElementById('btnHit').disabled=true;
+    document.getElementById('btnMiss').disabled=true;
+    return;
+  }
+
+  const res = analyze(numsN2, numsN1, numsN);
+  if(res.chot===null){
+    box.textContent='Không chốt được.';
+    lastPick=null;
+    document.getElementById('btnHit').disabled=true;
+    document.getElementById('btnMiss').disabled=true;
+    return;
+  }
+  lastPick = res;
+
+  const flagsHtml = res.flags.length
+    ? res.flags.map(f=>`<span class="flag ${f.type==='bad'?'bad':'warn'}">${f.text}</span>`).join('')
+    : '<span class="flag">Nền sạch hơn 2 bản cũ</span>';
+
+  const rowHtml = (items)=> items.map(x=>`${pad2(x.n)} (${x.score})`).join(' · ');
+
+  box.innerHTML = `
+    <div class="grid2">
+      <div>
+        <div class="small">Con CHỐT · đuôi #1 = ${res.tail1}</div>
+        <div class="big mono">${pad2(res.chot)}</div>
+        <div class="small">Tầng: <span class="tier ${tierClass(res.tier)}">${res.tier}</span> · margin=${res.margin1} · mode=<b>${res.mode}</b></div>
+      </div>
+      <div>
+        <div class="small">Con PHỤ · đuôi #2 = ${res.tail2}</div>
+        <div class="big mono">${pad2(res.phu)}</div>
+        <div class="small">Risk: ${riskText(res.risk)} · tailGap=${res.tailGap}</div>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="grid3">
+      <div>
+        <b>Đuôi nền</b>
+        <div class="small" style="margin-top:6px;line-height:1.6">
+          #1: đuôi <b>${res.primary.tail}</b> · adj=${res.primary.adj} · raw3=${res.primary.raw3} · N=${res.primary.n}<br>
+          #2: đuôi <b>${res.secondary.tail}</b> · adj=${res.secondary.adj} · raw3=${res.secondary.raw3} · N=${res.secondary.n}<br>
+          #3: đuôi <b>${res.tertiary.tail}</b> · adj=${res.tertiary.adj} · raw3=${res.tertiary.raw3} · N=${res.tertiary.n}
+        </div>
+      </div>
+      <div>
+        <b>Top đuôi #1</b>
+        <div class="small mono" style="margin-top:6px;line-height:1.6">${rowHtml(res.s1Top)}</div>
+      </div>
+      <div>
+        <b>Top đuôi #2</b>
+        <div class="small mono" style="margin-top:6px;line-height:1.6">${rowHtml(res.s2Top)}</div>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+    <div><b>Cờ cảnh báo / lọc bẫy</b></div>
+    <div style="margin-top:6px">${flagsHtml}</div>
+  `;
+
+  document.getElementById('btnHit').disabled=false;
+  document.getElementById('btnMiss').disabled=false;
+});
+
+function askPhuHit(){
+  const ans = prompt('Con PHỤ có về không? Nhập: 1 = Có, 0 = Không (bỏ trống = không ghi)', '');
+  const v = String(ans||'').trim();
+  if(v==='') return null;
+  return v==='1';
+}
+
+function saveRecord(chotHit){
+  const date = document.getElementById('dateTarget').value.trim();
+  const phuHit = askPhuHit();
+  const rec = {
+    id: uuid(),
+    date,
+    chot: pad2(lastPick.chot),
+    phu: pad2(lastPick.phu),
+    tier: lastPick.tier,
+    risk: lastPick.risk,
+    chotHit,
+    phuHit
+  };
+  const arr=load();
+  arr.unshift(rec);
+  save(arr);
+  updateUI();
+}
+
+document.getElementById('btnHit').addEventListener('click', ()=>{ if(lastPick) saveRecord(true); });
+document.getElementById('btnMiss').addEventListener('click', ()=>{ if(lastPick) saveRecord(false); });
+document.getElementById('btnUndo').addEventListener('click', ()=>{ const arr=load(); if(!arr.length) return; arr.shift(); save(arr); updateUI(); });
+document.getElementById('btnClearAll').addEventListener('click', ()=>{ if(confirm('Xoá toàn bộ lịch sử?')){ save([]); updateUI(); } });
+
+updateUI();
+</script>
+</body>
+</html>
