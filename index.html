@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>SXMB v5.3 FUSION SHARP v2 — CHỐT SẮC ỔN ĐỊNH</title>
+<title>SXMB v5.3 FUSION SHARP v3 — CHỐT SẮC ỔN HƠN</title>
 <style>
   body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:16px;background:#fafafa;color:#111}
   h1{font-size:19px;margin:0 0 6px}
@@ -40,7 +40,7 @@
 </style>
 </head>
 <body>
-<h1>SXMB v5.3 FUSION SHARP v2 — CHỐT SẮC ỔN ĐỊNH</h1>
+<h1>SXMB v5.3 FUSION SHARP v3 — CHỐT SẮC ỔN HƠN</h1>
 <div class="small">
   <span class="pill">Bản sửa sau test so với v5.3 khác</span>
   <span class="pill">Luôn có 1 CHỐT + 1 KÈM</span>
@@ -49,7 +49,7 @@
 </div>
 
 <div class="note" style="margin-top:12px">
-  <b>Cách đọc nhanh:</b> Bản v2 sửa đúng chỗ thua: <b>giảm lệch vô ích</b>, <b>không phong MẠNH dễ</b>, và chỉ cho phép con sắc bẻ khỏi hướng safe-base khi có chênh sạch + ít bẫy + đủ hỗ trợ. Mỗi ngày vẫn luôn ra <b>1 CHỐT + 1 KÈM</b>.
+  <b>Cách đọc nhanh:</b> Bản v2 sửa đúng chỗ thua: <b>giảm lệch vô ích</b>, <b>không phong MẠNH khi dính đuôi xả/nóng</b>, và chỉ cho phép con sắc bẻ khỏi hướng safe-base khi có chênh sạch + ít bẫy + đủ hỗ trợ. Mỗi ngày vẫn luôn ra <b>1 CHỐT + 1 KÈM</b>.
 </div>
 
 <div class="card">
@@ -164,7 +164,7 @@ G7: 70 95 10 43"></textarea>
 </div>
 
 <script>
-const KEY = 'sxmb_v53_fusion_sharp_v2_stable';
+const KEY = 'sxmb_v53_fusion_sharp_v3_stable_plus';
 let lastPick = null;
 
 function clearBox(id){ document.getElementById(id).value = ''; }
@@ -428,13 +428,20 @@ function evaluateCandidateAgainstBase(x, base){
   return +val.toFixed(2);
 }
 
-function classifyPower(top1, top2, finalMode, base){
+function classifyPower(top1, top2, finalMode, base, tailMeta){
   const gap = (top1?.score ?? 0) - (top2?.score ?? 0);
-  const trapCount = top1?.traps?.length ?? 0;
+  const topTraps = top1?.traps || [];
+  const tailTraps = tailMeta?.trap || [];
+  const trapCount = unique([...topTraps, ...tailTraps]).length;
   const safeAgree = top1?.meta?.isBaseNum || top1?.meta?.isBaseTail;
-  if(finalMode==='BASE' && (base.tier==='REAL+' || base.tier==='REAL') && trapCount<=1 && gap>=1.0) return 'MẠNH';
-  if(finalMode==='SHARP' && safeAgree && (top1?.score ?? 0)>=7.8 && gap>=1.4 && trapCount<=1) return 'MẠNH';
-  if((top1?.score ?? 0)>=6.3 && gap>=0.8 && trapCount<=2) return 'VỪA';
+  const dirtyTail = tailTraps.includes('đuôi xả') || tailTraps.includes('đuôi dày');
+  const hotTop = topTraps.includes('đuôi nóng quá') || topTraps.includes('ra dày D0') || topTraps.includes('ra liền D-1/D0');
+  const thinBreak = topTraps.includes('lệch vô ích') || topTraps.includes('lệch mỏng');
+
+  if(finalMode==='BASE' && !dirtyTail && !hotTop && (base.tier==='REAL+' || base.tier==='REAL') && trapCount<=1 && gap>=1.05) return 'MẠNH';
+  if(finalMode==='SHARP' && safeAgree && !dirtyTail && !hotTop && !thinBreak && (top1?.score ?? 0)>=8.3 && gap>=1.75 && trapCount===0) return 'MẠNH';
+  if(!dirtyTail && !thinBreak && (top1?.score ?? 0)>=6.8 && gap>=0.95 && trapCount<=2) return 'VỪA';
+  if((top1?.score ?? 0)>=6.0 && gap>=0.55) return 'VỪA';
   return 'NHẸ';
 }
 
@@ -456,13 +463,18 @@ function pickFusion(numsN2, numsN1, numsN){
   let top2 = safe2;
 
   const sharpEdge = evaluateCandidateAgainstBase(sharp, base) - evaluateCandidateAgainstBase(safe1, base);
+  const sharpTailMeta = tails.meta.find(x=>x.tail===sharp.tailAnchor) || {trap:[]};
+  const safeTailMeta = tails.meta.find(x=>x.tail===safe1.tailAnchor) || {trap:[]};
+  const sharpDirtyTail = sharpTailMeta.trap.includes('đuôi xả') || sharpTailMeta.trap.includes('đuôi dày');
+  const safeDirtyTail = safeTailMeta.trap.includes('đuôi xả') || safeTailMeta.trap.includes('đuôi dày');
+  const sharpHot = sharp.traps.includes('đuôi nóng quá') || sharp.traps.includes('ra dày D0') || sharp.traps.includes('ra liền D-1/D0');
   const sharpClean = sharp.traps.length <= safe1.traps.length;
   const sharpSupported = (sharp.meta.support0 + sharp.meta.support1) >= Math.max(2, (safe1.meta.support0 + safe1.meta.support1) - 1);
   const sharpNotThin = !sharp.traps.includes('lệch mỏng') && !sharp.traps.includes('lệch vô ích');
-  const baseWeak = base.tier==='RICKY' || base.margin < 1.2 || safe1.traps.length >= 2;
-  const sameTailUpgrade = sharp.tailAnchor===safe1.tailAnchor && sharp.score >= safe1.score + 0.45 && sharp.traps.length <= safe1.traps.length;
-  const cleanBreak = sharpEdge >= 1.15 && sharpClean && sharpSupported && sharpNotThin;
-  const allowSharp = sameTailUpgrade || (baseWeak && cleanBreak) || (sharpEdge>=1.6 && sharpClean && sharpSupported);
+  const baseWeak = base.tier==='RICKY' || base.margin < 1.0 || safe1.traps.length >= 2 || safeDirtyTail;
+  const sameTailUpgrade = sharp.tailAnchor===safe1.tailAnchor && sharp.score >= safe1.score + 0.55 && sharp.traps.length <= safe1.traps.length && !sharpHot;
+  const cleanBreak = sharpEdge >= 1.35 && sharpClean && sharpSupported && sharpNotThin && !sharpDirtyTail && !sharpHot;
+  const allowSharp = sameTailUpgrade || (baseWeak && cleanBreak) || (sharpEdge>=1.95 && sharpClean && sharpSupported && !sharpDirtyTail && !sharpHot);
 
   if(allowSharp){
     finalMode = 'SHARP';
